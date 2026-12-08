@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار العناية الحرجة الشامل | Critical Care Nursing Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .ltr-content {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Header / Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-tight">بنك أسئلة تمريض العناية الحرجة</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Critical Care Nursing Exam • 60 Clinical MCQs</p>
+        </div>
+      </div>
+
+      <!-- Active Exam Status & Tools (Visible during quiz) -->
+      <div id="headerQuizControls" class="hidden items-center gap-2 sm:gap-3">
+        <!-- Timer -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200">
+          <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay" class="font-english tracking-wider">00:00</span>
+        </div>
+
+        <!-- Calculator Button -->
+        <button onclick="toggleModal('calcModal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm font-bold transition" title="آلة حاسبة للجرعات">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden md:inline">آلة حاسبة للجرعات</span>
+        </button>
+
+        <!-- Reference Values Button -->
+        <button id="refValuesBtn" onclick="handleRefValuesClick()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-bold transition" title="القيم المرجعية الطبيعية">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="hidden md:inline">القيم المرجعية الطبيعية</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: Home & Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="returnHomeBtn" onclick="confirmReturnHome()" class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
+          الرئيسية
+        </button>
+        <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="تبديل المظهر">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Animated Progress Bar (Visible during quiz) -->
+    <div id="topProgressBarContainer" class="hidden w-full h-1.5 bg-slate-200 dark:bg-slate-800">
+      <div id="topProgressBar" class="h-full bg-gradient-to-l from-blue-600 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Toast / Non-blocking Message Banner -->
+  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl shadow-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-semibold border border-slate-700 flex items-center gap-2 transition-all">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 1. PRE-EXAM SETUP SCREEN ==================== -->
+    <section id="setupScreen" class="max-w-4xl mx-auto space-y-6">
+      <!-- Hero Card -->
+      <div class="bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-bold tracking-wide">
+            إعداد شامل للامتحانات السريرية • 60 سؤالاً احترافياً
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold leading-snug">
+            منصة الاختبارات التفاعلية لتمريض العناية الحرجة
+          </h2>
+          <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            تدرب على سيناريوهات سريرية دقيقة وحسابات الجرعات الوريدية ومراقبة الضغط داخل الجمجمة وتحليل غازات الدم الشريانية مع شرح علمي مفصل لكل سؤال.
+          </p>
+        </div>
+        <div class="absolute -bottom-12 -left-12 w-56 h-56 rounded-full bg-white/5 blur-2xl"></div>
+        <div class="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-indigo-400/10 blur-2xl"></div>
+      </div>
+
+      <!-- Configuration Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-7">
+        
+        <!-- Step 1: Topic Selection -->
+        <div class="space-y-3">
+          <label class="block text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">
+            1. اختر المحور العلمي (Topic Filter)
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="topicSelector">
+            <button type="button" data-topic="ALL" onclick="selectTopic('ALL')" class="topic-card active-topic text-right p-4 rounded-2xl border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 transition flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">جميع المحاور الشاملة (All Topics)</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">تغطية متكاملة لجميع الوحدات الثلاث</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-blue-600 text-white text-xs font-extrabold font-english">60 Qs</span>
+            </button>
+
+            <button type="button" data-topic="MEDS" onclick="selectTopic('MEDS')" class="topic-card text-right p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 transition flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">الأدوية عالية الخطورة وحسابات الجرعات</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 ltr-content">High-Alert Medications & IV Calculations</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-extrabold font-english">25 Qs</span>
+            </button>
+
+            <button type="button" data-topic="ICP" onclick="selectTopic('ICP')" class="topic-card text-right p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 transition flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">مراقبة والرعاية التمريضية للضغط داخل الجمجمة</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 ltr-content">Intracranial Pressure (ICP) Monitoring</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-extrabold font-english">18 Qs</span>
+            </button>
+
+            <button type="button" data-topic="ABG" onclick="selectTopic('ABG')" class="topic-card text-right p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 transition flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">سحب وتفسير غازات الدم الشريانية</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 ltr-content">ABG Sampling & Interpretation</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-extrabold font-english">17 Qs</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Mode Selection -->
+        <div class="space-y-3">
+          <label class="block text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">
+            2. اختر نظام الاختبار (Exam Mode)
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" id="modeStudyBtn" onclick="selectMode('study')" class="p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30 text-right transition">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-emerald-800 dark:text-emerald-300">وضع التدريب الفوري (Study Mode)</span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                تصحيح فوري بعد كل إجابة مع عرض التبرير السريري الكامل وإمكانية استخدام القيم المرجعية الطبيعية.
+              </p>
+            </button>
+
+            <button type="button" id="modeExamBtn" onclick="selectMode('exam')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-right transition">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-slate-800 dark:text-slate-200">وضع المحاكاة الامتحانية (Exam Mode)</span>
+                <span class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                محاكاة حقيقية للاختبار النهائي؛ تُقفل القيم المرجعية وتُعرض الدرجة والمراجعة الشاملة بعد التسليم النهائي.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Question Count & Shuffle Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <!-- Count Selector -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-extrabold text-slate-800 dark:text-white">
+              3. عدد الأسئلة (Question Count)
+            </label>
+            <div class="flex flex-wrap gap-2" id="countButtons">
+              <button type="button" onclick="selectCount(10)" data-count="10" class="count-btn px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:border-blue-500 transition font-english">10</button>
+              <button type="button" onclick="selectCount(20)" data-count="20" class="count-btn px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:border-blue-500 transition font-english">20</button>
+              <button type="button" onclick="selectCount(30)" data-count="30" class="count-btn px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:border-blue-500 transition font-english">30</button>
+              <button type="button" onclick="selectCount(50)" data-count="50" class="count-btn px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:border-blue-500 transition font-english">50</button>
+              <button type="button" onclick="selectCount(60)" data-count="60" class="count-btn px-4 py-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-white text-sm font-bold transition">الكل (All)</button>
+            </div>
+          </div>
+
+          <!-- Shuffle Toggles -->
+          <div class="space-y-3">
+            <label class="block text-sm font-extrabold text-slate-800 dark:text-white">
+              4. خيارات الترتيب العشوائي (Randomization)
+            </label>
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">ترتيب الأسئلة عشوائياً (Shuffle Questions)</span>
+                <input type="checkbox" id="shuffleQuestionsToggle" class="w-5 h-5 rounded text-blue-600 focus:ring-blue-500" />
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">ترتيب الخيارات عشوائياً (Shuffle Options)</span>
+                <input type="checkbox" id="shuffleOptionsToggle" class="w-5 h-5 rounded text-blue-600 focus:ring-blue-500" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <div class="pt-2">
+          <button type="button" onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-lg shadow-lg shadow-blue-600/20 transition transform active:scale-[0.99] flex items-center justify-center gap-3">
+            <span>ابدأ الاختبار الآن</span>
+            <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE EXAM WORKSPACE ==================== -->
+    <section id="quizScreen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Main Question Card (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm space-y-6">
+          
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2.5">
+              <span id="questionCounterBadge" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-extrabold">
+                السؤال 1 من 60
+              </span>
+              <span id="questionTopicBadge" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold ltr-content">
+                High-Alert Medications
+              </span>
+            </div>
+
+            <!-- Flag / Bookmark Button -->
+            <button type="button" id="flagBtn" onclick="toggleFlagCurrent()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">
+              <svg id="flagIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span>تحديد للمراجعة</span>
+            </button>
+          </div>
+
+          <!-- Clinical Question Stem (English LTR) -->
+          <div class="ltr-content bg-slate-50/80 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
+            <p id="questionStem" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 leading-relaxed"></p>
+          </div>
+
+          <!-- Options Container (English LTR) -->
+          <div id="optionsContainer" class="space-y-3 ltr-content">
+            <!-- Options injected dynamically -->
+          </div>
+
+          <!-- Immediate Rationale Box (Shown in Study Mode after answering) -->
+          <div id="studyRationaleBox" class="hidden ltr-content rounded-2xl p-5 border-2 transition-all space-y-2">
+            <div class="flex items-center gap-2 font-bold text-sm" id="rationaleStatusHeader"></div>
+            <p id="rationaleText" class="text-sm leading-relaxed text-slate-700 dark:text-slate-200"></p>
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+              <span>السابق</span>
+            </button>
+
+            <div class="text-xs text-slate-400 hidden sm:block">
+              اختصارات لوحة المفاتيح: <span class="font-english font-bold">A/B/C/D</span> للإجابة • الأسهم للتنقل
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="nextBtn" onclick="nextQuestion()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition flex items-center gap-2">
+                <span>التالي</span>
+                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+              <button type="button" id="finishExamBtn" onclick="openSubmitConfirmModal()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+                إنهاء وتسليم الاختبار
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar: Interactive Question Navigator Palette (4 cols on lg) -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">خريطة الأسئلة</h3>
+            <span id="answeredSummaryText" class="text-xs font-bold text-blue-600 dark:text-blue-400">0 / 60 مجاب</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-blue-600 inline-block"></span>
+              <span>السؤال الحالي</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-indigo-200 dark:bg-indigo-900 border border-indigo-400 inline-block"></span>
+              <span>تمت الإجابة</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>
+              <span>محدد للمراجعة</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span>
+              <span>غير مجاب</span>
+            </div>
+          </div>
+
+          <!-- Numbered Grid -->
+          <div id="questionPaletteGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-80 overflow-y-auto custom-scrollbar p-1">
+            <!-- Buttons injected dynamically -->
+          </div>
+
+          <button type="button" onclick="openSubmitConfirmModal()" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-bold text-sm transition">
+            عرض النتيجة النهائية
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 3. COMPREHENSIVE RESULTS & ANALYTICS SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      
+      <!-- Top Score Summary Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-right">
+            <span id="performanceBadge" class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              أداء سريري متميز!
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              تقرير الأداء والنتائج النهائية
+            </h2>
+            <p id="performanceSubtitle" class="text-sm text-slate-500 dark:text-slate-400">
+              مراجعة شاملة لإجاباتك والتفسيرات العلمية المعتمدة.
+            </p>
+          </div>
+
+          <!-- Key Metrics Grid -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full md:w-auto">
+            <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 text-center">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-bold">الدرجة</div>
+              <div id="finalScoreText" class="text-xl sm:text-2xl font-extrabold text-blue-700 dark:text-blue-400 font-english mt-1">0/60</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900 text-center">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-bold">النسبة المئوية</div>
+              <div id="finalPercentText" class="text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 font-english mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900 text-center">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-bold">الوقت المستغرق</div>
+              <div id="finalTimeText" class="text-xl sm:text-2xl font-extrabold text-purple-700 dark:text-purple-400 font-english mt-1">00:00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topic-by-Topic Breakdown -->
+        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
+          <h3 class="font-extrabold text-base text-slate-800 dark:text-white">تحليل الأداء حسب المحور العلمي</h3>
+          <div id="topicBreakdownContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Breakdown cards injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3 no-print">
+          <button type="button" id="retakeMissedBtn" onclick="retakeMissedQuestions()" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>إعادة اختبار الأسئلة الخاطئة (Retake Missed Questions)</span>
+          </button>
+
+          <button type="button" onclick="window.print()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>طباعة / تصدير النتيجة</span>
+          </button>
+
+          <button type="button" onclick="resetToHome()" class="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+            اختبار جديد
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review Section -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">المراجعة التفصيلية للأسئلة والتبريرات العلمية</h3>
+          
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2 no-print" id="reviewFilterTabs">
+            <button type="button" onclick="filterReview('all')" data-filter="all" class="review-tab px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold transition">الكل (All)</button>
+            <button type="button" onclick="filterReview('incorrect')" data-filter="incorrect" class="review-tab px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold transition">الإجابات الخاطئة فقط (Incorrect Only)</button>
+            <button type="button" onclick="filterReview('flagged')" data-filter="flagged" class="review-tab px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold transition">الأسئلة المحددة بنجمة (Flagged Only)</button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Detailed review items injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Clinical IV & Dosage Calculator Modal -->
+  <div id="calcModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-english">Rx</span>
+          <span>آلة حاسبة للجرعات السريرية</span>
+        </h3>
+        <button onclick="toggleModal('calcModal')" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <!-- Calculator Tabs -->
+      <div class="grid grid-cols-3 gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl text-xs font-bold">
+        <button type="button" onclick="switchCalcTab('drip')" id="tabDrip" class="py-2 rounded-xl bg-white dark:bg-slate-900 text-blue-600 shadow-sm">مضخة الوريد (mcg/kg/min)</button>
+        <button type="button" onclick="switchCalcTab('formula')" id="tabFormula" class="py-2 rounded-xl text-slate-600 dark:text-slate-300">الجرعة الأساسية (D/H × Q)</button>
+        <button type="button" onclick="switchCalcTab('basic')" id="tabBasic" class="py-2 rounded-xl text-slate-600 dark:text-slate-300">حاسبة قياسية</button>
+      </div>
+
+      <!-- Tab 1: Weight-Based Drip (mcg/kg/min -> mL/hr) -->
+      <div id="calcPanelDrip" class="space-y-3 ltr-content">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Formula: <code class="font-bold">mL/hr = (Dose [mcg/kg/min] × Weight [kg] × 60) / Concentration [mcg/mL]</code></p>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Ordered Dose (mcg/kg/min)</label>
+            <input type="number" step="any" id="dripDose" placeholder="e.g., 0.05" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Patient Weight (kg)</label>
+            <input type="number" step="any" id="dripWeight" placeholder="e.g., 70" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Drug Amount in Bag (mg)</label>
+            <input type="number" step="any" id="dripDrugMg" placeholder="e.g., 4" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Total Bag Volume (mL)</label>
+            <input type="number" step="any" id="dripVolMl" placeholder="e.g., 50" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+        </div>
+        <button type="button" onclick="calculateDrip()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Calculate Infusion Rate (mL/hr)</button>
+        <div id="dripResultBox" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center font-bold text-emerald-800 dark:text-emerald-300 text-sm">
+          Result: -- mL/hr
+        </div>
+      </div>
+
+      <!-- Tab 2: Basic Formula (D/H * Q) -->
+      <div id="calcPanelFormula" class="hidden space-y-3 ltr-content">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Formula: <code class="font-bold">(Desired Dose [D] / Have [H]) × Quantity [Q]</code> (Ensure matching units!)</p>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-bold mb-1">Desired (D)</label>
+            <input type="number" step="any" id="formD" placeholder="e.g., 500" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Have (H)</label>
+            <input type="number" step="any" id="formH" placeholder="e.g., 1000" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Quantity (Q)</label>
+            <input type="number" step="any" id="formQ" placeholder="e.g., 2" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+        </div>
+        <button type="button" onclick="calculateFormula()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Calculate Dose</button>
+        <div id="formulaResultBox" class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-center font-bold text-blue-800 dark:text-blue-300 text-sm">
+          Result: --
+        </div>
+      </div>
+
+      <!-- Tab 3: Standard Arithmetic Calculator -->
+      <div id="calcPanelBasic" class="hidden space-y-3 ltr-content">
+        <input type="text" id="basicCalcInput" placeholder="e.g., (80 * 75) / 1000" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-right font-mono text-lg font-bold" />
+        <div class="grid grid-cols-4 gap-2 font-mono font-bold text-sm">
+          <button onclick="appendCalc('7')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">7</button>
+          <button onclick="appendCalc('8')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">8</button>
+          <button onclick="appendCalc('9')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">9</button>
+          <button onclick="appendCalc('/')" class="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">÷</button>
+          <button onclick="appendCalc('4')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">4</button>
+          <button onclick="appendCalc('5')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">5</button>
+          <button onclick="appendCalc('6')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">6</button>
+          <button onclick="appendCalc('*')" class="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">×</button>
+          <button onclick="appendCalc('1')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">1</button>
+          <button onclick="appendCalc('2')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">2</button>
+          <button onclick="appendCalc('3')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">3</button>
+          <button onclick="appendCalc('-')" class="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">−</button>
+          <button onclick="clearBasicCalc()" class="p-3 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">C</button>
+          <button onclick="appendCalc('0')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">0</button>
+          <button onclick="appendCalc('.')" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">.</button>
+          <button onclick="appendCalc('+')" class="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">+</button>
+        </div>
+        <button onclick="evalBasicCalc()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Quick Reference Values Sheet Modal -->
+  <div id="refModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-2xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">القيم المرجعية الطبيعية (Clinical Reference Values)</h3>
+        <button onclick="toggleModal('refModal')" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <div class="space-y-4 ltr-content text-xs sm:text-sm">
+        <!-- ABG Table -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <h4 class="font-bold text-blue-700 dark:text-blue-400">1. Arterial Blood Gas (ABG) Normal Ranges</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>pH:</strong> 7.35 – 7.45</div>
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>PaCO₂:</strong> 35 – 45 mmHg</div>
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>HCO₃⁻:</strong> 22 – 26 mEq/L</div>
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>PaO₂:</strong> 80 – 100 mmHg</div>
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong>SaO₂:</strong> 95% – 100%</div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 pt-1">
+            <strong>Hypoxemia:</strong> Mild (PaO₂ 60–80, SaO₂ 90–94%) | Moderate (PaO₂ 40–60, SaO₂ 75–89%) | Severe (PaO₂ &lt;40, SaO₂ &lt;75%)
+          </p>
+        </div>
+
+        <!-- ICP / CPP -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-400">2. Intracranial Pressure (ICP) & CPP</h4>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+            <li><strong>Normal ICP:</strong> 0 – 15 mmHg (Notify provider if ICP &gt; 20 mmHg)</li>
+            <li><strong>CPP Formula:</strong> CPP = MAP − ICP</li>
+            <li><strong>Transducer Landmark:</strong> Foramen of Monro (Tragus of ear / Outer canthus of eye)</li>
+            <li><strong>HOB Elevation:</strong> 30 degrees with head in neutral alignment</li>
+          </ul>
+        </div>
+
+        <!-- Heparin & Digoxin -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <h4 class="font-bold text-emerald-700 dark:text-emerald-400">3. High-Alert Protocols (Heparin, Digoxin, Warfarin)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+            <li><strong>Digoxin Therapeutic Range:</strong> 0.5 – 2.0 ng/mL (Toxicity &gt; 2.0 ng/mL; hold if HR &lt; 60 bpm)</li>
+            <li><strong>Warfarin Target INR:</strong> 2.0 – 3.5</li>
+            <li><strong>Heparin Weight-Based Protocol:</strong> Initial Bolus 80 units/kg (1,000 units/mL); Initial Drip 18 units/kg/hr (25,000 units/50 mL = 500 units/mL)</li>
+            <li><strong>aPTT &lt; 35 sec:</strong> Rebolus 80 units/kg &amp; ↑ drip by 4 units/kg/hr</li>
+            <li><strong>aPTT 36–44 sec:</strong> Rebolus 40 units/kg &amp; ↑ drip by 2 units/kg/hr</li>
+            <li><strong>aPTT 45–75 sec:</strong> Therapeutic range (no change)</li>
+            <li><strong>aPTT 76–90 sec:</strong> ↓ drip by 2 units/kg/hr</li>
+            <li><strong>aPTT &gt; 90 sec:</strong> Hold infusion for 1 hr &amp; ↓ drip by 3 units/kg/hr</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Submit Confirmation Modal -->
+  <div id="submitConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-2xl space-y-5 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="space-y-2">
+        <h3 class="font-extrabold text-xl text-slate-900 dark:text-white">تأكيد تسليم الاختبار</h3>
+        <p id="submitConfirmMessage" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleModal('submitConfirmModal')" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition">
+          متابعة المراجعة
+        </button>
+        <button type="button" onclick="finalizeExam()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+          تأكيد التسليم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Return Home Confirmation Modal -->
+  <div id="homeConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-2xl space-y-5 text-center">
+      <h3 class="font-extrabold text-xl text-slate-900 dark:text-white">العودة إلى القائمة الرئيسية؟</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400">سيتم فقدان التقدم الحالي في الاختبار إذا غادرت الآن.</p>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleModal('homeConfirmModal')" class="flex-1 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-sm">البقاء</button>
+        <button type="button" onclick="resetToHome()" class="flex-1 py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">نعم، العودة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-auto py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center">
+    <p class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-300">صنع بحب ❤️ عامر الشريف</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT QUESTION BANK & APP LOGIC ==================== -->
+  <script>
+    // 60 Exam-Grade Critical Care Nursing Questions
+    const QUESTION_BANK = [
+      // ==================== TOPIC 1: HIGH-ALERT MEDICATIONS & CALCULATIONS (25 QUESTIONS) ====================
+      {
+        id: 1,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "Which statement best defines a 'high-alert medication' in critical care nursing practice?",
+        options: [
+          "A medication that bears a heightened risk of causing significant patient harm and devastating consequences when used in error",
+          "Any intravenous medication that requires dilution in normal saline prior to administration",
+          "A controlled substance that must be locked in a double-keyed narcotic cabinet",
+          "A medication with a narrow therapeutic window that is exclusively administered via oral route"
+        ],
+        correctIndex: 0,
+        rationale: "High-alert medications (such as vasoactive agents, anticoagulants, antiarrhythmics, and IV sedatives) carry a heightened risk of causing significant patient harm and devastating clinical consequences when used in error, requiring strict double-checks and standardized protocols."
+      },
+      {
+        id: 2,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient in the ICU develops acute hypotension with a mean arterial pressure (MAP) of 52 mmHg and a systolic blood pressure drop of 35 mmHg from baseline. Before initiating a vasopressor infusion, what is the priority nursing and medical intervention?",
+        options: [
+          "Correct underlying hypovolemia with adequate fluid resuscitation",
+          "Administer an immediate IV bolus of esmolol to stabilize heart rate",
+          "Initiate a continuous dobutamine infusion to induce peripheral vasoconstriction",
+          "Place the patient in a high-Fowler's position to reduce preload"
+        ],
+        correctIndex: 0,
+        rationale: "Vasopressors are indicated when SBP drops >30 mmHg from baseline or MAP <60 mmHg, but hypovolemia MUST be corrected prior to vasopressor therapy; administering vasopressors to a hypovolemic patient worsens end-organ ischemia."
+      },
+      {
+        id: 3,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "Stimulation of which adrenergic receptor subtype results in smooth muscle relaxation of the bronchioles and, at high doses, causes vasodilation leading to decreased blood pressure?",
+        options: [
+          "Beta-2 receptors",
+          "Alpha-1 receptors",
+          "Beta-1 receptors",
+          "Dopaminergic receptors"
+        ],
+        correctIndex: 0,
+        rationale: "Beta-2 receptors are located in bronchial smooth muscle and peripheral vascular beds; stimulation produces bronchodilation and, at high doses, vasodilation that lowers blood pressure. Alpha-1 causes vasoconstriction, Beta-1 increases cardiac inotropy/chronotropy, and Dopaminergic receptors vasodilate renal/splanchnic/coronary/cerebral beds."
+      },
+      {
+        id: 4,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient with septic shock remains hypotensive (MAP 54 mmHg) despite adequate IV crystalloid resuscitation. Which vasoactive medication is recommended as the first-line vasopressor?",
+        options: [
+          "Norepinephrine (Levophed)",
+          "Phenylephrine",
+          "Dobutamine",
+          "Adenosine"
+        ],
+        correctIndex: 0,
+        rationale: "Norepinephrine (Levophed) at 0.01–3 mcg/kg/min is the first-line vasopressor for septic shock (after volume resuscitation) and severe cardiogenic shock due to potent Alpha-1 vasoconstriction and modest Beta-1 activity."
+      },
+      {
+        id: 5,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "While caring for a patient receiving a high-dose Norepinephrine (Levophed) infusion, the nurse notes dusky discoloration of the patient's fingertips and toes, a drop in heart rate from 96 to 58 bpm, and a blood glucose rise to 245 mg/dL. How should the nurse interpret these findings?",
+        options: [
+          "Expected adverse effects of norepinephrine including peripheral ischemia, reflex bradycardia, and inhibition of insulin secretion",
+          "Signs of an anaphylactic reaction requiring immediate IM epinephrine",
+          "Evidence of excessive Beta-2 mediated peripheral vasodilation",
+          "Normal therapeutic signs indicating resolution of septic shock"
+        ],
+        correctIndex: 0,
+        rationale: "Norepinephrine causes potent vasoconstriction increasing systemic vascular resistance (SVR), which can trigger baroreceptor-mediated reflex bradycardia despite Beta-1 activity, peripheral/digital ischemia (dusky skin), arrhythmias, and hyperglycemia (by inhibiting insulin secretion)."
+      },
+      {
+        id: 6,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "Which statement accurately describes the dose-dependent hemodynamic effects of Epinephrine (Adrenalin)?",
+        options: [
+          "Low doses predominantly stimulate Beta-1 and Beta-2 receptors (decreasing SVR), whereas high doses stimulate Alpha-1 receptors (increasing SVR)",
+          "Low doses selectively dilate renal and mesenteric vascular beds without affecting heart rate",
+          "High doses produce pure Beta-2 bronchodilation and profound systemic hypotension",
+          "It is administered at 1 mg IM every 3–5 minutes during adult cardiac arrest"
+        ],
+        correctIndex: 0,
+        rationale: "At low infusion rates (0.01–0.1 mcg/kg/min, second-line in septic shock), epinephrine stimulates Beta-1 and Beta-2 receptors, lowering SVR; at higher doses, Alpha-1 vasoconstriction predominates, increasing SVR. In cardiac arrest, it is given as 1 mg IV every 3–5 min, and in anaphylaxis as 0.1–0.5 mg IM (1:1,000)."
+      },
+      {
+        id: 7,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient with symptomatic bradycardia unresponsive to atropine is started on a continuous Dopamine infusion at 7 mcg/kg/min. Which primary receptor effect is expected at this infusion rate?",
+        options: [
+          "Beta-1 receptor stimulation increasing myocardial contractility and cardiac output",
+          "Pure Alpha-1 receptor stimulation causing intense peripheral vasoconstriction",
+          "Selective dopaminergic stimulation restricted solely to renal vasodilation",
+          "Nonadrenergic V1 receptor stimulation increasing water reabsorption"
+        ],
+        correctIndex: 0,
+        rationale: "Dopamine has dose-dependent effects: 0.5–2 mcg/kg/min activates dopaminergic receptors (renal/mesenteric vasodilation); 5–10 mcg/kg/min stimulates Beta-1 receptors to increase cardiac output (CO); and >10–20 mcg/kg/min stimulates Alpha-1 receptors to markedly raise SVR."
+      },
+      {
+        id: 8,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "How does Dobutamine differ clinically from Dopamine when managing a patient with acute decompensated heart failure and low cardiac output?",
+        options: [
+          "Dobutamine acts primarily on Beta-1 receptors with Beta-2 vasodilation (risking hypotension) and does NOT selectively vasodilate renal beds",
+          "Dobutamine is a pure Alpha-1 vasoconstrictor that raises SVR without altering heart rate",
+          "Dobutamine stimulates dopaminergic receptors to directly increase urine output at low doses",
+          "Dobutamine is contraindicated in low-output cardiogenic shock"
+        ],
+        correctIndex: 0,
+        rationale: "Dobutamine (2–20 mcg/kg/min) is a synthetic catecholamine with strong Beta-1 inotropic activity and mild Beta-2 vasodilation (which can cause hypotension). Unlike dopamine, dobutamine has no dopaminergic activity and does not selectively vasodilate renal beds."
+      },
+      {
+        id: 9,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient develops severe anesthetic-induced hypotension accompanied by rapid supraventricular tachyarrhythmias. Which vasopressor is most appropriate because it acts as a pure Alpha-1 agonist without direct Beta-1 cardiac stimulation?",
+        options: [
+          "Phenylephrine",
+          "Dobutamine",
+          "Epinephrine",
+          "Milrinone"
+        ],
+        correctIndex: 0,
+        rationale: "Phenylephrine is a pure Alpha-1 adrenergic agonist that increases SVR and blood pressure while causing reflex bradycardia, making it ideal for anesthetic-induced hypotension or when tachyarrhythmias preclude Beta-1 agonists."
+      },
+      {
+        id: 10,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient with refractory septic shock receiving norepinephrine has a fixed-dose Vasopressin infusion added at 0.03 units/min. What complication is associated with exceeding vasopressin doses of 0.4 units/min?",
+        options: [
+          "Decreased cardiac output accompanied by cardiac, mesenteric, and skin ischemia",
+          "Profound Beta-2 mediated bronchospasm and hypoglycemia",
+          "Severe rebound hypertension upon abrupt discontinuation",
+          "Excessive renal vasodilation leading to polyuria"
+        ],
+        correctIndex: 0,
+        rationale: "Vasopressin is a nonadrenergic V1/V2 agonist administered at a fixed low dose of 0.03 units/min in septic shock (or 40 units IV bolus in cardiac arrest). Doses >0.4 units/min increase afterload excessively, risking decreased cardiac output and cardiac, mesenteric, or skin ischemia."
+      },
+      {
+        id: 11,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient with acute decompensated heart failure is prescribed Milrinone (bolus 50 mcg/kg over 10–30 min, followed by 0.5 mcg/kg/min infusion). Which assessment finding requires dose adjustment and close monitoring?",
+        options: [
+          "Acute kidney injury with a markedly elevated serum creatinine",
+          "Mildly elevated blood glucose of 148 mg/dL",
+          "Respiratory rate of 18 breaths/min on room air",
+          "Serum potassium of 4.2 mEq/L"
+        ],
+        correctIndex: 0,
+        rationale: "Milrinone is a nonadrenergic phosphodiesterase-3 (PDE-3) inhibitor ('inodilator' that increases CO while decreasing preload, afterload, and SVR). Because it is eliminated renally, dosing must be adjusted in renal impairment to prevent accumulation, hypotension, and arrhythmias."
+      },
+      {
+        id: 12,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "CASE SCENARIO: A patient in the cardiac ICU receiving concurrent infusions of Norepinephrine, Milrinone, and Epinephrine suddenly develops frequent, unstable runs of ventricular tachycardia (VT) on the bedside monitor. What is the nurse's immediate priority action?",
+        options: [
+          "Assess the patient's responsiveness, pulse, and blood pressure; stop or titrate down the offending arrhythmogenic infusion; prepare defibrillation/antiarrhythmics per ACLS and notify the provider",
+          "Immediately administer a rapid IV bolus of 12 mg adenosine while leaving all infusions running",
+          "Increase the epinephrine infusion rate to override the ventricular ectopy",
+          "Obtain a 12-lead ECG and wait 30 minutes before notifying the critical care team"
+        ],
+        correctIndex: 0,
+        rationale: "In unstable VT triggered by catecholamine/inodilator infusions, the nurse must immediately assess the patient (pulse/hemodynamics), halt/reduce the arrhythmogenic infusions, prepare emergency resuscitation/defibrillation or ACLS antiarrhythmics, and notify the provider immediately."
+      },
+      {
+        id: 13,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "Which clinical characteristic makes Esmolol uniquely advantageous for controlling acute perioperative tachycardia or hypertension in critically ill patients?",
+        options: [
+          "It is an ultra-short-acting cardioselective Beta-1 blocker with an elimination half-life of approximately 9 minutes",
+          "It selectively blocks Alpha-1 receptors with a duration of action exceeding 24 hours",
+          "It is safe to administer in patients with cardiogenic shock and third-degree AV block",
+          "It requires no loading dose and is metabolized exclusively by the kidneys"
+        ],
+        correctIndex: 0,
+        rationale: "Esmolol is an ultra-short-acting cardioselective Beta-1 blocker (half-life ~9 min; loading dose 500 mcg/kg over 1 min). Its rapid clearance allows quick reversal if hypotension or bradycardia occurs. It is contraindicated in >1st-degree heart block, sinus bradycardia, and cardiogenic shock."
+      },
+      {
+        id: 14,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A nurse is preparing to administer IV Metoprolol (Betaloc 5 mg/5 mL) to a patient with acute supraventricular tachycardia. Which nursing precaution is essential?",
+        options: [
+          "Administer slowly at 1–2 mg/min up to a maximum of 10 mg, avoid in asthma or >1st-degree AV block, and never discontinue abruptly",
+          "Push the entire 5 mg bolus over 2 seconds followed by a rapid 20 mL saline flush",
+          "Administer preferentially to patients with acute bronchospasm and cardiogenic shock",
+          "Dilute exclusively in D5W and infuse over 2 hours"
+        ],
+        correctIndex: 0,
+        rationale: "IV Metoprolol (5 mg/5 mL) is administered at 1–2 mg/min (maximum 10 mg). It is contraindicated in bronchial asthma, cardiogenic shock, and >1st-degree AV block. Abrupt withdrawal must be avoided because it can precipitate severe rebound angina or myocardial infarction."
+      },
+      {
+        id: 15,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A provider orders an IV loading dose of Amiodarone 300 mg to be infused over 30 minutes for recurrent ventricular arrhythmias. Which preparation and safety check is mandatory?",
+        options: [
+          "Mix Amiodarone exclusively in 100 mL of D5W (never normal saline), verify absence of iodine allergy or 2nd/3rd-degree AV block, and monitor QT interval",
+          "Dilute Amiodarone in 0.9% Sodium Chloride and administer via rapid IV push over 10 seconds",
+          "Administer to patients with severe sinus bradycardia without a pacemaker",
+          "Store in glass bottles only and avoid continuous ECG monitoring during infusion"
+        ],
+        correctIndex: 0,
+        rationale: "Amiodarone (Class III antiarrhythmic possessing all 4 Vaughan Williams properties) is compatible ONLY with D5W (IV load 300–450 mg in 100 mL D5W over 20 min–2 hr; stat 300 mg in 10–20 mL D5W slow IV push ≥3 min). It is contraindicated in iodine hypersensitivity and 2nd/3rd-degree AV block without a pacemaker, and requires monitoring of QT prolongation, pulmonary, thyroid, and liver toxicity."
+      },
+      {
+        id: 16,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient presents with stable paroxysmal supraventricular tachycardia (PSVT) at 188 bpm. The physician orders Adenosine 6 mg IV. How must the nurse administer this medication?",
+        options: [
+          "Administer as a rapid IV bolus over 1–2 seconds into a large proximal vein followed immediately by a rapid normal saline flush, warning the patient of transient flushing or chest pressure",
+          "Infuse slowly over 15 minutes via an infusion pump to prevent transient asystole",
+          "Administer 12 mg IM into the deltoid muscle and repeat in 10 minutes",
+          "Mix in 100 mL D5W and infuse over 1 hour"
+        ],
+        correctIndex: 0,
+        rationale: "Adenosine has a half-life of <10 seconds and slows AV node conduction for PSVT/WPW. It must be given as a 6 mg rapid IV push over 1–2 seconds followed immediately by a rapid saline flush (repeat with 12 mg, then 12 mg if needed). Brief asystole, facial flushing, and chest pressure are expected transient effects."
+      },
+      {
+        id: 17,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "Before administering a scheduled dose of Digoxin, the nurse auscultates an apical heart rate of 54 bpm and notes a serum potassium level of 2.9 mEq/L. What is the appropriate nursing action?",
+        options: [
+          "Hold the digoxin dose and notify the provider immediately, as bradycardia (<60 bpm) and hypokalemia markedly increase the risk of digoxin toxicity",
+          "Administer the digoxin as ordered and recheck the apical pulse in 4 hours",
+          "Administer half the prescribed dose and encourage a low-potassium diet",
+          "Draw a serum digoxin level and administer the drug if the level is 2.6 ng/mL"
+        ],
+        correctIndex: 0,
+        rationale: "Digoxin inhibits Na+/K+ ATPase, increasing intracellular Na+ and Ca2+. Therapeutic serum levels are 0.5–2 ng/mL (toxicity >2 ng/mL). Always check the apical pulse for 1 full minute and hold if HR <60 bpm. Hypokalemia, hypomagnesemia, and hypercalcemia significantly potentiate digoxin toxicity."
+      },
+      {
+        id: 18,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient receiving a weight-based Heparin infusion (25,000 units in 50 mL D5W) has a follow-up aPTT result of 96 seconds. According to the standard critical care heparin protocol, which action should the nurse take?",
+        options: [
+          "Hold the heparin infusion for 1 hour and then decrease the infusion rate by 3 units/kg/hr",
+          "Administer an immediate rebolus of 80 units/kg and increase the rate by 4 units/kg/hr",
+          "Continue the current infusion rate without change as 96 seconds is within the therapeutic target",
+          "Decrease the infusion rate by 2 units/kg/hr without holding the infusion"
+        ],
+        correctIndex: 0,
+        rationale: "Under the weight-based heparin protocol: aPTT <35 sec = rebolus 80 units/kg & ↑ 4 units/kg/hr; aPTT 36–44 sec = rebolus 40 units/kg & ↑ 2 units/kg/hr; aPTT 45–75 sec = therapeutic (continue); aPTT 76–90 sec = ↓ 2 units/kg/hr; and aPTT >90 sec = hold for 1 hr and ↓ rate by 3 units/kg/hr."
+      },
+      {
+        id: 19,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "A patient initiated on Warfarin therapy (target INR 2.0–3.5) develops painful, well-demarcated hemorrhagic bullae and necrotic skin plaques on the thighs on day 4 of therapy. What is the priority clinical intervention?",
+        options: [
+          "Discontinue warfarin immediately and notify the provider, as these findings indicate warfarin-induced skin necrosis",
+          "Double the warfarin dose to rapidly deplete clotting factors II, VII, IX, and X",
+          "Apply warm compresses and reassure the patient that this is a harmless rash",
+          "Administer an 80 units/kg heparin bolus while continuing warfarin"
+        ],
+        correctIndex: 0,
+        rationale: "Warfarin inhibits vitamin K-dependent clotting factors (II, VII, IX, X) and proteins C and S. Warfarin-induced skin necrosis or purple toe syndrome are severe adverse reactions requiring immediate discontinuation of warfarin."
+      },
+      {
+        id: 20,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "Compare the sedative agents Ketamine, Midazolam, and Propofol in critically ill patients. Which statement is clinically accurate?",
+        options: [
+          "Ketamine (1–2 mg/kg) provides both dissociative anesthesia and analgesia while increasing HR and BP, whereas Propofol and Midazolam provide sedation without analgesia and can cause hypotension",
+          "Propofol (1–2.5 mg/kg/hr) provides potent analgesia and is safe for non-intubated patients on general medical wards",
+          "Midazolam (0.3–0.35 mg/kg) is the agent of choice in severe hypovolemic shock because it increases systemic blood pressure",
+          "Fentanyl (50 mcg/mL) is a pure sedative without analgesic effects and is reversed by flumazenil"
+        ],
+        correctIndex: 0,
+        rationale: "Ketamine (1–2 mg/kg) provides dissociative anesthesia AND analgesia while increasing HR/BP (beneficial in hemodynamically unstable patients, caution in severe hypertension/tachycardia). Midazolam (0.3–0.35 mg/kg) and Propofol (1–2.5 mg/kg/hr) have NO analgesic properties; Propofol requires intubation due to respiratory depression and causes hypotension. Fentanyl is a narcotic analgesic (have naloxone ready)."
+      },
+      {
+        id: 21,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "DOSAGE CALCULATION: A physician orders an Epinephrine infusion at 0.05 mcg/kg/min for a patient weighing 70 kg. The pharmacy supplies Epinephrine 4 mg in 50 mL D5W. At what rate (mL/hr) should the nurse program the IV infusion pump? (Round to one decimal place.)",
+        options: [
+          "2.6 mL/hr",
+          "5.3 mL/hr",
+          "1.3 mL/hr",
+          "4.2 mL/hr"
+        ],
+        correctIndex: 0,
+        rationale: "Step 1: Desired dose/hr = 0.05 mcg/kg/min × 70 kg × 60 min/hr = 210 mcg/hr. Step 2: Concentration = 4 mg / 50 mL = 4,000 mcg / 50 mL = 80 mcg/mL. Step 3: Rate = 210 mcg/hr ÷ 80 mcg/mL = 2.625 mL/hr → 2.6 mL/hr."
+      },
+      {
+        id: 22,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "DOSAGE CALCULATION: A patient weighing 80 kg is prescribed Norepinephrine at 0.1 mcg/kg/min. The standard ICU bag contains Norepinephrine 8 mg in 250 mL D5W. What is the correct infusion pump rate in mL/hr?",
+        options: [
+          "15 mL/hr",
+          "7.5 mL/hr",
+          "30 mL/hr",
+          "12.5 mL/hr"
+        ],
+        correctIndex: 0,
+        rationale: "Step 1: Desired dose/hr = 0.1 mcg/kg/min × 80 kg × 60 min = 480 mcg/hr. Step 2: Concentration = 8 mg (8,000 mcg) ÷ 250 mL = 32 mcg/mL. Step 3: Rate = 480 mcg/hr ÷ 32 mcg/mL = 15 mL/hr."
+      },
+      {
+        id: 23,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "DOSAGE CALCULATION: A patient weighing 60 kg is started on a Dopamine infusion at 5 mcg/kg/min. The available bag contains Dopamine 400 mg in 250 mL D5W. Calculate the exact infusion rate in mL/hr.",
+        options: [
+          "11.25 mL/hr",
+          "22.5 mL/hr",
+          "5.6 mL/hr",
+          "18.75 mL/hr"
+        ],
+        correctIndex: 0,
+        rationale: "Step 1: Desired dose/hr = 5 mcg/kg/min × 60 kg × 60 min = 18,000 mcg/hr (18 mg/hr). Step 2: Concentration = 400 mg ÷ 250 mL = 1.6 mg/mL (1,600 mcg/mL). Step 3: Rate = 18 mg/hr ÷ 1.6 mg/mL = 11.25 mL/hr."
+      },
+      {
+        id: 24,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "DOSAGE CALCULATION: A patient weighing 75 kg requires initiation of the weight-based Heparin protocol: initial IV bolus of 80 units/kg (using a vial labeled 1,000 units/mL) followed by a continuous infusion at 18 units/kg/hr (using a premixed syringe of 25,000 units in 50 mL). What are the correct bolus volume (mL) and initial infusion rate (mL/hr)?",
+        options: [
+          "Bolus: 6 mL; Infusion rate: 2.7 mL/hr",
+          "Bolus: 3 mL; Infusion rate: 5.4 mL/hr",
+          "Bolus: 6 mL; Infusion rate: 1.35 mL/hr",
+          "Bolus: 12 mL; Infusion rate: 2.7 mL/hr"
+        ],
+        correctIndex: 0,
+        rationale: "Bolus: 80 units/kg × 75 kg = 6,000 units ÷ 1,000 units/mL = 6 mL. Infusion: 18 units/kg/hr × 75 kg = 1,350 units/hr. Concentration = 25,000 units ÷ 50 mL = 500 units/mL. Rate = 1,350 units/hr ÷ 500 units/mL = 2.7 mL/hr."
+      },
+      {
+        id: 25,
+        topic: "MEDS",
+        topicLabel: "High-Alert Medications & Calculations",
+        stem: "DOSAGE CALCULATION: A provider orders Epinephrine 0.3 mg IM for acute anaphylaxis using a 1:1,000 ampule, and Lidocaine 60 mg IV bolus using a 2% Lidocaine syringe. What volumes should the nurse draw up for each medication?",
+        options: [
+          "Epinephrine 1:1,000 = 0.3 mL; Lidocaine 2% = 3 mL",
+          "Epinephrine 1:1,000 = 3 mL; Lidocaine 2% = 0.3 mL",
+          "Epinephrine 1:1,000 = 0.03 mL; Lidocaine 2% = 6 mL",
+          "Epinephrine 1:1,000 = 0.3 mL; Lidocaine 2% = 30 mL"
+        ],
+        correctIndex: 0,
+        rationale: "A 1:1,000 solution equals 1 g in 1,000 mL = 1 mg/mL; therefore, 0.3 mg ÷ 1 mg/mL = 0.3 mL. A 2% solution equals 2 g in 100 mL = 20 mg/mL; therefore, 60 mg ÷ 20 mg/mL = 3 mL."
+      },
+
+      // ==================== TOPIC 2: INTRACRANIAL PRESSURE (ICP) MONITORING & CARE (18 QUESTIONS) ====================
+      {
+        id: 26,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "What is the normal resting intracranial pressure (ICP) range in an adult, and at what threshold should the nurse notify the practitioner?",
+        options: [
+          "Normal ICP is 0–15 mmHg; notify the practitioner when ICP exceeds 20 mmHg",
+          "Normal ICP is 15–25 mmHg; notify the practitioner when ICP exceeds 30 mmHg",
+          "Normal ICP is 5–10 mmHg; notify the practitioner when ICP exceeds 12 mmHg",
+          "Normal ICP is 20–30 mmHg; notify the practitioner when ICP exceeds 40 mmHg"
+        ],
+        correctIndex: 0,
+        rationale: "Normal adult ICP ranges from 0 to 15 mmHg. Sustained elevations exceeding 20 mmHg compromise cerebral perfusion and require immediate practitioner notification."
+      },
+      {
+        id: 27,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "A patient with a severe traumatic brain injury has a mean arterial pressure (MAP) of 82 mmHg and an intracranial pressure (ICP) of 22 mmHg. What is the patient's cerebral perfusion pressure (CPP), and why is an arterial line essential?",
+        options: [
+          "CPP is 60 mmHg (CPP = MAP − ICP); vigilant arterial line monitoring of MAP is required to prevent decreased CPP and cerebral ischemia",
+          "CPP is 104 mmHg (CPP = MAP + ICP); an arterial line is only needed for drawing daily electrolytes",
+          "CPP is 30 mmHg (CPP = [MAP − ICP] / 2); arterial line monitoring is optional if cuff pressures are taken hourly",
+          "CPP is 60 mmHg (CPP = MAP − ICP); MAP should be lowered below 60 mmHg to reduce cerebral edema"
+        ],
+        correctIndex: 0,
+        rationale: "Cerebral Perfusion Pressure is calculated as CPP = MAP − ICP (82 − 22 = 60 mmHg). Continuous MAP monitoring via an invasive arterial line is essential because any drop in MAP or rise in ICP directly lowers CPP."
+      },
+      {
+        id: 28,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Which intracranial pressure monitoring device is inserted into the lateral ventricle via a burr hole, provides the MOST accurate measure of ICP, and is the ONLY type that allows evaluation of brain compliance and therapeutic drainage of cerebrospinal fluid (CSF)?",
+        options: [
+          "Intraventricular catheter (External Ventricular Drain / EVD)",
+          "Subarachnoid bolt",
+          "Epidural fiberoptic sensor",
+          "Intraparenchymal pressure monitor"
+        ],
+        correctIndex: 0,
+        rationale: "The intraventricular catheter (EVD) is placed directly into the lateral ventricle via a burr hole. It is the gold standard for accuracy, allows CSF drainage to lower ICP, and evaluates intracranial compliance, though it carries the highest infection risk."
+      },
+      {
+        id: 29,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Which clinical condition is an absolute contraindication to inserting an intraventricular catheter (EVD)?",
+        options: [
+          "Stenotic cerebral ventricles, a cerebral aneurysm in the catheter path, or suspected vascular lesions",
+          "Traumatic brain injury with diffuse cerebral edema",
+          "Subarachnoid hemorrhage causing acute obstructive hydrocephalus",
+          "Space-occupying intracranial mass lesion with midline shift"
+        ],
+        correctIndex: 0,
+        rationale: "Insertion of an intraventricular catheter is contraindicated in patients with stenotic (collapsed) cerebral ventricles, cerebral aneurysms located along the catheter insertion trajectory, or suspected vascular lesions due to risk of catastrophic hemorrhage."
+      },
+      {
+        id: 30,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "What is the primary clinical advantage of an intraparenchymal pressure monitoring system (inserted through a small subarachnoid bolt into the brain's white matter) compared to a fluid-coupled EVD?",
+        options: [
+          "The equipment does not need to be balanced or calibrated after insertion",
+          "It allows large-volume drainage of hemorrhagic cerebrospinal fluid",
+          "It is placed outside the skull without puncturing the dura mater",
+          "It completely eliminates any risk of intracranial infection"
+        ],
+        correctIndex: 0,
+        rationale: "Intraparenchymal fiberoptic/microsensor catheters puncture the dura mater into white matter and have the key advantage that the transducer does NOT need to be re-balanced or recalibrated after insertion (though they cannot drain CSF)."
+      },
+      {
+        id: 31,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Which statement accurately distinguishes a subarachnoid bolt from an epidural sensor?",
+        options: [
+          "A subarachnoid bolt is inserted into the subarachnoid space via a twist-drill burr hole behind the hairline, whereas an epidural sensor is a fiberoptic sensor placed in the epidural space",
+          "A subarachnoid bolt drains 50 mL/hr of CSF, whereas an epidural sensor is placed in the fourth ventricle",
+          "An epidural sensor penetrates deep into white matter, whereas a subarachnoid bolt sits on the scalp",
+          "Both devices require routine daily replacement of intracranial catheters"
+        ],
+        correctIndex: 0,
+        rationale: "A subarachnoid bolt (screw) is placed into the subarachnoid space through a twist-drill burr hole behind the hairline, while an epidural/subdural sensor utilizes a fiberoptic sensor placed into the epidural or subdural space via a burr hole."
+      },
+      {
+        id: 32,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "While observing the continuous ICP waveform monitor, the nurse identifies sudden, steep elevations in ICP lasting 5–20 minutes (plateau waves). How should the nurse interpret these 'A waves'?",
+        options: [
+          "An ominous sign of acute intracranial decompensation and exhausted brain compliance requiring immediate intervention",
+          "Normal physiologic oscillations synchronized with the patient's respiratory cycle",
+          "Benign waveform variations reflecting normal systemic arterial blood pressure pulses",
+          "Artifacts caused by loose ECG electrodes on the patient's chest"
+        ],
+        correctIndex: 0,
+        rationale: "ICP waveforms include: A waves (plateau waves: ominous indicator of intracranial decompensation and poor compliance), B waves (correlate with respiratory changes), and C waves (correlate with arterial pressure fluctuations)."
+      },
+      {
+        id: 33,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Which set of clinical conditions represents established indications for invasive ICP monitoring?",
+        options: [
+          "Head trauma with bleeding/edema, overproduction or insufficient absorption of CSF, cerebral hemorrhage, and space-occupying brain lesions",
+          "Uncomplicated migraine headache, mild concussion without CT abnormalities, and viral meningitis",
+          "Controlled essential hypertension, peripheral neuropathy, and chronic obstructive pulmonary disease",
+          "Acute myocardial infarction without neurological deficits and diabetic ketoacidosis"
+        ],
+        correctIndex: 0,
+        rationale: "Indications for ICP monitoring include severe head trauma with hemorrhage or edema, CSF overproduction or impaired absorption (hydrocephalus), intracerebral/subarachnoid hemorrhage, and space-occupying brain lesions."
+      },
+      {
+        id: 34,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "To promote cerebral venous outflow and prevent elevations in ICP, how should the nurse position a patient with an ICP monitoring device?",
+        options: [
+          "Elevate the head of the bed (HOB) to 30 degrees with the head and neck maintained in neutral alignment",
+          "Place the patient in a flat supine position with the neck flexed forward",
+          "Place the patient in Trendelenburg position with the head turned sharply to the right",
+          "Elevate the HOB to 90 degrees with pillows tucked under the occiput"
+        ],
+        correctIndex: 0,
+        rationale: "Elevating the HOB to 30 degrees while keeping the head in a neutral midline position facilitates jugular venous drainage from the cranial vault without compromising arterial inflow."
+      },
+      {
+        id: 35,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "When leveling an external ventricular drain (EVD) transducer, which anatomical landmark must the nurse align with the zero-reference point of the transducer?",
+        options: [
+          "The Foramen of Monro, externally approximated by the tragus of the ear or outer canthus of the eye",
+          "The phlebostatic axis at the fourth intercostal space, midaxillary line",
+          "The suprasternal notch at the base of the anterior neck",
+          "The xiphoid process at the inferior border of the sternum"
+        ],
+        correctIndex: 0,
+        rationale: "The ICP transducer must be leveled precisely at the Foramen of Monro (external landmarks: tragus of the ear or outer canthus of the eye). Leveling above or below this point produces false-low or false-high readings and improper CSF drainage."
+      },
+      {
+        id: 36,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "What critical patient-safety hazard occurs if an EVD transducer is inadvertently positioned 10 cm BELOW the Foramen of Monro?",
+        options: [
+          "False-high ICP readings and excessive, rapid CSF drainage that can trigger subdural hematoma or brain herniation",
+          "False-low ICP readings and complete cessation of arterial blood flow to the brainstem",
+          "Immediate occlusion of the lateral ventricle by bone fragments",
+          "No clinical impact because EVD systems automatically self-calibrate for height changes"
+        ],
+        correctIndex: 0,
+        rationale: "Placing the transducer/drip chamber below the Foramen of Monro creates a hydrostatic siphon effect resulting in false-high ICP readings and dangerously rapid CSF overdrainage."
+      },
+      {
+        id: 37,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Why is it mandatory to clearly label the access port of an intraventricular catheter (EVD) with a high-visibility 'ICP / EVD ONLY' tag?",
+        options: [
+          "To prevent accidental confusion with an intravenous (IV) line and inadvertent injection of IV medications into the cerebral ventricles",
+          "To indicate that blood samples for ABG analysis may be drawn from the port",
+          "To remind staff to flush the ventricular catheter every 2 hours with 10 mL normal saline",
+          "To identify the port used for central venous pressure monitoring"
+        ],
+        correctIndex: 0,
+        rationale: "Because EVD stopcocks resemble standard IV ports, clear labeling is a critical safety requirement to prevent catastrophic accidental administration of IV drugs into the intrathecal/intraventricular space."
+      },
+      {
+        id: 38,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Following the bedside insertion of an intraventricular ICP catheter, what diagnostic test must the nurse arrange immediately?",
+        options: [
+          "A non-contrast head CT scan to confirm accurate catheter tip placement",
+          "A lumbar puncture to verify opening CSF pressure",
+          "A carotid duplex ultrasound to measure jugular venous velocity",
+          "A chest radiograph to verify endotracheal tube depth"
+        ],
+        correctIndex: 0,
+        rationale: "A post-insertion head CT scan is arranged immediately to confirm that the catheter tip is properly positioned within the lateral ventricle and to rule out procedure-related hemorrhage."
+      },
+      {
+        id: 39,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Which schedule accurately reflects evidence-based nursing surveillance for a patient with an active EVD system?",
+        options: [
+          "Assess neurologic status, CPP, and CSF color/clarity hourly; inspect the catheter system at least every 4 hours for leaks, kinks, or clots",
+          "Assess neurologic status every 8 hours; inspect the drainage tubing once per 24-hour shift",
+          "Flush the EVD tubing hourly with sterile water; assess CSF clarity every 12 hours",
+          "Check CPP only when the patient complains of headache; clamp the EVD during sleep"
+        ],
+        correctIndex: 0,
+        rationale: "Nurses must assess neurological status, ICP/CPP, and CSF color/clarity hourly, and inspect the entire EVD system at least every 4 hours for mechanical leaks, kinks, or blood clots."
+      },
+      {
+        id: 40,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "A nurse needs to raise the height of the bed to perform a physical assessment on a patient with an open EVD system. What is the safest procedure?",
+        options: [
+          "Obtain assistance and clamp the EVD temporarily while adjusting the bed height, then immediately re-level the transducer to the Foramen of Monro before reopening",
+          "Raise the bed rapidly by yourself while leaving the EVD wide open to promote CSF clearance",
+          "Lower the drainage bag to the floor before raising the bed",
+          "Disconnect the drainage bag during bed adjustments and reconnect afterward"
+        ],
+        correctIndex: 0,
+        rationale: "Bed position changes must be performed ONLY with assistance when an EVD is in place; raising the bed while the transducer remains fixed at a lower level causes sudden, excessive CSF drainage."
+      },
+      {
+        id: 41,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Which infection-control and maintenance practice is recommended for the external drainage tubing and head dressing of an EVD?",
+        options: [
+          "Do NOT routinely change the drainage tubing (leave for the duration of the EVD), keep the drainage bag upright, and change the head dressing every 48 hours",
+          "Replace the entire drainage tubing system every 24 hours and lay the drainage bag flat on the bed",
+          "Change the head dressing every 4 hours using non-sterile clean gloves",
+          "Irrigate the drainage bag daily with povidone-iodine solution"
+        ],
+        correctIndex: 0,
+        rationale: "Breaking the closed system increases ventriculitis risk; therefore, drainage tubing is NOT routinely changed (left for the duration of the EVD), the drainage bag is kept upright, and the sterile head dressing is changed every 48 hours (or if soiled)."
+      },
+      {
+        id: 42,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "Which clinical manifestations represent the EARLIEST signs of increasing intracranial pressure (ICP) that the critical care nurse must recognize?",
+        options: [
+          "Subtle decrease in level of consciousness (LOC), headache, nausea/vomiting, lethargy, and agitation",
+          "Widened pulse pressure, bradycardia, and irregular respirations (Cushing's triad)",
+          "Bilaterally fixed and dilated pupils with decerebrate posturing",
+          "Profound hypotension, tachycardia, and warm flushed skin"
+        ],
+        correctIndex: 0,
+        rationale: "Early signs of rising ICP include subtle changes in LOC, lethargy, agitation, headache, and nausea/vomiting. Cushing's triad (hypertension with widened pulse pressure, bradycardia, irregular respirations) and fixed dilated pupils are late signs of impending herniation."
+      },
+      {
+        id: 43,
+        topic: "ICP",
+        topicLabel: "ICP Monitoring & Care",
+        stem: "While inspecting the EVD drainage chamber hourly, the nurse observes that previously clear, colorless CSF has suddenly turned cloudy and xanthochromic with small blood clots. What is the priority nursing action?",
+        options: [
+          "Notify the neurosurgeon/provider immediately, check catheter patency, and prepare to obtain a CSF sample for culture and Gram stain",
+          "Document the finding as expected resolution of cerebral edema",
+          "Increase the height of the EVD drip chamber by 15 cm to slow drainage",
+          "Administer an immediate dose of oral acetaminophen without notifying the provider"
+        ],
+        correctIndex: 0,
+        rationale: "Cloudy CSF strongly suggests central nervous system infection (ventriculitis/meningitis), while fresh blood clots can obstruct the catheter and cause acute ICP spikes. Immediate provider notification and diagnostic CSF evaluation are essential."
+      },
+
+      // ==================== TOPIC 3: ARTERIAL BLOOD GAS (ABG) SAMPLING & INTERPRETATION (17 QUESTIONS) ====================
+      {
+        id: 44,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "Which set of values accurately represents normal adult arterial blood gas (ABG) parameters?",
+        options: [
+          "pH 7.35–7.45; PaCO2 35–45 mmHg; HCO3- 22–26 mEq/L; PaO2 80–100 mmHg; SaO2 95–100%",
+          "pH 7.25–7.35; PaCO2 45–55 mmHg; HCO3- 18–22 mEq/L; PaO2 60–80 mmHg; SaO2 90–94%",
+          "pH 7.45–7.55; PaCO2 25–35 mmHg; HCO3- 26–30 mEq/L; PaO2 70–90 mmHg; SaO2 92–96%",
+          "pH 7.30–7.40; PaCO2 30–40 mmHg; HCO3- 20–24 mEq/L; PaO2 90–110 mmHg; SaO2 98–100%"
+        ],
+        correctIndex: 0,
+        rationale: "Normal adult ABG reference values are: pH 7.35–7.45, PaCO2 35–45 mmHg, HCO3- 22–26 mEq/L, PaO2 80–100 mmHg, and SaO2 95–100%."
+      },
+      {
+        id: 45,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "A patient's ABG reveals a PaO2 of 52 mmHg and an SaO2 of 84%. How should the nurse classify this patient's oxygenation status?",
+        options: [
+          "Moderate hypoxemia",
+          "Mild hypoxemia",
+          "Severe hypoxemia",
+          "Normal arterial oxygenation"
+        ],
+        correctIndex: 0,
+        rationale: "Oxygenation severity is classified as: Normal (PaO2 >80 mmHg, SaO2 95–100%), Mild hypoxemia (PaO2 60–80 mmHg, SaO2 90–94%), Moderate hypoxemia (PaO2 40–60 mmHg, SaO2 75–89%), and Severe hypoxemia (PaO2 <40 mmHg, SaO2 <75%)."
+      },
+      {
+        id: 46,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "The respiratory therapist adjusts the FiO2 and PEEP settings on a mechanically ventilated patient. How long must the nurse wait before drawing an ABG sample to ensure accurate reflection of the new ventilator settings?",
+        options: [
+          "At least 30 minutes",
+          "5 minutes",
+          "10 minutes",
+          "2 hours"
+        ],
+        correctIndex: 0,
+        rationale: "After any change in oxygen therapy or mechanical ventilator settings, the nurse must wait at least 30 minutes for alveolar-arterial gas equilibration before obtaining an ABG sample."
+      },
+      {
+        id: 47,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "Prior to radial arterial puncture, the nurse performs a Modified Allen's Test. After occluding both radial and ulnar arteries and having the client clench the fist for 20 seconds until the palm blanches, the nurse releases the ulnar artery. No palmar flushing occurs after 15 seconds. What is the correct nursing action?",
+        options: [
+          "Do NOT puncture the radial artery because ulnar collateral circulation is inadequate; assess the opposite wrist",
+          "Proceed immediately with radial arterial puncture using a 20-gauge needle",
+          "Release the radial artery while keeping the ulnar artery occluded and puncture immediately",
+          "Apply a warm compress for 1 minute and puncture the same radial artery"
+        ],
+        correctIndex: 0,
+        rationale: "In a normal Modified Allen's test, palmar flushing occurs within 5–7 seconds upon releasing the ulnar artery. Absence of flushing within 15 seconds indicates inadequate ulnar collateral circulation; puncturing that radial artery risks hand ischemia and MUST be avoided."
+      },
+      {
+        id: 48,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "Which pre-sampling clinical factor directly shifts the oxyhemoglobin dissociation curve to the right, decreasing hemoglobin's affinity for oxygen and lowering oxygen saturation?",
+        options: [
+          "Elevated body temperature (hyperthermia/fever)",
+          "Mild hypothermia (35.5°C)",
+          "Supine positioning at 30 degrees",
+          "Use of a 3-mL pre-heparinized syringe"
+        ],
+        correctIndex: 0,
+        rationale: "Elevated body temperature decreases oxygen saturation (hemoglobin releases oxygen more readily, lowering SaO2). Therefore, patient temperature and oxygen therapy must always be assessed and documented on the ABG lab requisition."
+      },
+      {
+        id: 49,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "Which technique is correct when performing a radial artery puncture for ABG sampling?",
+        options: [
+          "Hyperextend the wrist slightly, insert a 23–25G needle on a 3-mL heparinized syringe bevel-up at a 45-degree angle, and allow arterial pulsations to fill 2–3 mL",
+          "Flex the wrist sharply downward and insert an 18G needle bevel-down at a 90-degree angle while pulling back forcefully on the plunger",
+          "Use an unheparinized 10-mL syringe and draw 8 mL of blood from the brachial vein",
+          "Insert the needle at a 10-degree angle parallel to the skin and leave air bubbles inside the syringe to oxygenate the sample"
+        ],
+        correctIndex: 0,
+        rationale: "Proper ABG sampling uses a 3-mL heparinized syringe with a 23–25G needle, slight wrist hyperextension, bevel up at a 45-degree angle, passive filling of 2–3 mL via arterial pulsations, immediate expulsion of air bubbles, and immediate placement in crushed ice."
+      },
+      {
+        id: 50,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "Following radial artery puncture in a patient receiving therapeutic IV heparin for pulmonary embolism, how long must the nurse apply continuous, firm direct pressure over the puncture site?",
+        options: [
+          "Up to 15 minutes (compared to 3–5 minutes for patients not on anticoagulants)",
+          "30 seconds",
+          "1 to 2 minutes",
+          "45 minutes with a tight circumferential tourniquet"
+        ],
+        correctIndex: 0,
+        rationale: "Standard post-ABG compression is continuous firm pressure for 3–5 minutes, extended up to 15 minutes for patients receiving anticoagulants or those with bleeding disorders, followed by palpating the distal radial pulse."
+      },
+      {
+        id: 51,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "Why must air bubbles be expelled immediately from the ABG syringe and the specimen placed in crushed ice for immediate transport to the laboratory?",
+        options: [
+          "Air bubbles falsely alter PaO2 and PaCO2 values, while ongoing cellular metabolism in unchilled blood consumes O2 and lowers pH",
+          "Crushed ice prevents the heparin from dissolving into the plasma",
+          "Air bubbles cause false elevation of serum bicarbonate (HCO3-) above 40 mEq/L",
+          "Chilling the syringe is required to stimulate white blood cell oxygen consumption"
+        ],
+        correctIndex: 0,
+        rationale: "Exposing blood to room air bubbles equilibrates gas tensions with room air (falsely altering PaO2/PaCO2), and failing to ice the sample allows leukocytes/platelets to metabolize glucose and O2, generating CO2 and acid."
+      },
+      {
+        id: 52,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A 24-year-old patient with Type 1 Diabetes Mellitus presents with Kussmaul respirations, fruity breath, and blood glucose of 510 mg/dL. ABG results: pH 7.21, PaCO2 26 mmHg, HCO3- 12 mEq/L, PaO2 94 mmHg, SaO2 98%. What is the complete ABG interpretation?",
+        options: [
+          "Partially compensated metabolic acidosis with normal oxygenation",
+          "Uncompensated metabolic acidosis with mild hypoxemia",
+          "Fully compensated respiratory alkalosis with normal oxygenation",
+          "Combined metabolic and respiratory acidosis with normal oxygenation"
+        ],
+        correctIndex: 0,
+        rationale: "pH 7.21 (<7.35 = acidosis); HCO3- 12 mEq/L (<22 = metabolic cause); PaCO2 26 mmHg (<35 = lungs blowing off CO2 to compensate, but pH is still abnormal = partially compensated); PaO2 94 & SaO2 98% = normal oxygenation."
+      },
+      {
+        id: 53,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A 68-year-old patient with severe COPD exacerbation is drowsy and has shallow respirations. ABG results: pH 7.28, PaCO2 64 mmHg, HCO3- 25 mEq/L, PaO2 54 mmHg, SaO2 85%. What is the complete ABG interpretation?",
+        options: [
+          "Uncompensated respiratory acidosis with moderate hypoxemia",
+          "Partially compensated respiratory acidosis with mild hypoxemia",
+          "Fully compensated metabolic alkalosis with severe hypoxemia",
+          "Uncompensated metabolic acidosis with moderate hypoxemia"
+        ],
+        correctIndex: 0,
+        rationale: "pH 7.28 (<7.35 = acidosis); PaCO2 64 mmHg (>45 = respiratory cause); HCO3- 25 mEq/L (normal 22–26 = no renal compensation yet = uncompensated); PaO2 54 mmHg & SaO2 85% = moderate hypoxemia (PaO2 40–60, SaO2 75–89%)."
+      },
+      {
+        id: 54,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A patient experiencing severe acute postoperative pain and anxiety is hyperventilating at 34 breaths/min. ABG results: pH 7.52, PaCO2 25 mmHg, HCO3- 24 mEq/L, PaO2 98 mmHg, SaO2 99%. How should the nurse interpret this ABG?",
+        options: [
+          "Uncompensated respiratory alkalosis with normal oxygenation",
+          "Partially compensated respiratory alkalosis with normal oxygenation",
+          "Uncompensated metabolic alkalosis with mild hypoxemia",
+          "Fully compensated respiratory acidosis with normal oxygenation"
+        ],
+        correctIndex: 0,
+        rationale: "pH 7.52 (>7.45 = alkalosis); PaCO2 25 mmHg (<35 = respiratory cause from hyperventilation); HCO3- 24 mEq/L (normal = uncompensated); PaO2 98 & SaO2 99% = normal oxygenation."
+      },
+      {
+        id: 55,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A patient who has had prolonged nasogastric suctioning and aggressive loop diuretic therapy has the following ABG: pH 7.49, PaCO2 49 mmHg, HCO3- 34 mEq/L, PaO2 86 mmHg, SaO2 96%. What is the accurate interpretation?",
+        options: [
+          "Partially compensated metabolic alkalosis with normal oxygenation",
+          "Uncompensated metabolic alkalosis with normal oxygenation",
+          "Fully compensated metabolic alkalosis with mild hypoxemia",
+          "Partially compensated respiratory acidosis with normal oxygenation"
+        ],
+        correctIndex: 0,
+        rationale: "pH 7.49 (>7.45 = alkalosis); HCO3- 34 mEq/L (>26 = metabolic cause); PaCO2 49 mmHg (>45 = hypoventilation retaining CO2 to compensate, while pH remains >7.45 = partially compensated); PaO2 86 & SaO2 96% = normal oxygenation."
+      },
+      {
+        id: 56,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A patient with chronic compensated hypercapnic respiratory failure has the following stable ABG: pH 7.37, PaCO2 58 mmHg, HCO3- 33 mEq/L, PaO2 68 mmHg, SaO2 92%. What is the complete interpretation?",
+        options: [
+          "Fully compensated respiratory acidosis with mild hypoxemia",
+          "Fully compensated metabolic alkalosis with moderate hypoxemia",
+          "Partially compensated respiratory acidosis with normal oxygenation",
+          "Uncompensated respiratory acidosis with mild hypoxemia"
+        ],
+        correctIndex: 0,
+        rationale: "pH 7.37 is within normal range (7.35–7.45) but on the acidic side (<7.40), matching the elevated PaCO2 of 58 mmHg (respiratory acidosis), while HCO3- 33 mEq/L has risen to return pH to normal = fully compensated respiratory acidosis. PaO2 68 mmHg & SaO2 92% = mild hypoxemia."
+      },
+      {
+        id: 57,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A patient resuscitated after prolonged cardiopulmonary arrest has the following ABG: pH 7.12, PaCO2 56 mmHg, HCO3- 16 mEq/L, PaO2 38 mmHg, SaO2 71%. What is the interpretation?",
+        options: [
+          "Combined (mixed) respiratory and metabolic acidosis with severe hypoxemia",
+          "Partially compensated metabolic acidosis with moderate hypoxemia",
+          "Uncompensated respiratory acidosis with mild hypoxemia",
+          "Combined respiratory and metabolic alkalosis with severe hypoxemia"
+        ],
+        correctIndex: 0,
+        rationale: "pH 7.12 (<7.35 = severe acidosis); PaCO2 56 mmHg (>45 = respiratory acidosis) AND HCO3- 16 mEq/L (<22 = metabolic lactic acidosis) both drive the pH down = combined/mixed acidosis. PaO2 38 mmHg (<40) & SaO2 71% (<75%) = severe hypoxemia."
+      },
+      {
+        id: 58,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A patient recovering from salicylate toxicity and vomiting presents with: pH 7.56, PaCO2 28 mmHg, HCO3- 31 mEq/L, PaO2 88 mmHg, SaO2 97%. What disorder is present?",
+        options: [
+          "Combined (mixed) respiratory and metabolic alkalosis with normal oxygenation",
+          "Partially compensated respiratory alkalosis with normal oxygenation",
+          "Fully compensated metabolic alkalosis with mild hypoxemia",
+          "Uncompensated metabolic acidosis with normal oxygenation"
+        ],
+        correctIndex: 0,
+        rationale: "pH 7.56 (>7.45 = alkalosis); PaCO2 28 mmHg (<35 = respiratory alkalosis) AND HCO3- 31 mEq/L (>26 = metabolic alkalosis) both elevate the pH = combined/mixed alkalosis. PaO2 88 & SaO2 97% = normal oxygenation."
+      },
+      {
+        id: 59,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "CASE INTERPRETATION: A patient with chronic renal failure presents with stable compensated acid-base status: pH 7.43, PaCO2 30 mmHg, HCO3- 19 mEq/L, PaO2 91 mmHg, SaO2 97%. Which interpretation is correct?",
+        options: [
+          "Fully compensated respiratory alkalosis with normal oxygenation (pH >7.40 aligns with low PaCO2)",
+          "Uncompensated metabolic acidosis with normal oxygenation",
+          "Partially compensated metabolic alkalosis with mild hypoxemia",
+          "Combined respiratory and metabolic acidosis with normal oxygenation"
+        ],
+        correctIndex: 0,
+        rationale: "Because pH 7.43 is within normal range (7.35–7.45) and lies on the alkalotic side (>7.40), the primary disorder is respiratory alkalosis (PaCO2 30 mmHg), fully compensated by renal excretion of HCO3- (19 mEq/L). PaO2 91 & SaO2 97% = normal oxygenation."
+      },
+      {
+        id: 60,
+        topic: "ABG",
+        topicLabel: "ABG Sampling & Interpretation",
+        stem: "Which critical documentation elements must the nurse record immediately after obtaining and dispatching an arterial blood gas sample?",
+        options: [
+          "Modified Allen's test result, current oxygen therapy/ventilator settings (FiO2), patient body temperature, puncture site, and post-procedure distal pulse status",
+          "Only the volume of blood drawn and the brand of heparin syringe used",
+          "The patient's last bowel movement and fasting blood glucose level",
+          "The urinary output over the preceding 12 hours and serum albumin level"
+        ],
+        correctIndex: 0,
+        rationale: "Accurate ABG interpretation and safe post-procedural care require documenting the Modified Allen's test result, oxygen therapy/FiO2, patient temperature (which alters O2 affinity), puncture site, and confirmation of intact distal circulation."
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let state = {
+      selectedTopic: 'ALL',
+      selectedMode: 'study', // 'study' | 'exam'
+      selectedCount: 60,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+
+      activeQuestions: [],
+      currentIndex: 0,
+      userAnswers: {},     // { questionIndex: selectedOptionIndex }
+      flaggedQuestions: {}, // { questionIndex: true }
+      elapsedSeconds: 0,
+      timerInterval: null,
+      isSubmitted: false
+    };
+
+    // ==================== THEME & MODAL HELPERS ====================
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    // ==================== PRE-EXAM SETUP CONTROLS ====================
+    function selectTopic(topic) {
+      state.selectedTopic = topic;
+      document.querySelectorAll('.topic-card').forEach(card => {
+        const isSelected = card.dataset.topic === topic;
+        card.classList.toggle('border-blue-600', isSelected);
+        card.classList.toggle('bg-blue-50/70', isSelected);
+        card.classList.toggle('dark:bg-blue-950/40', isSelected);
+        card.classList.toggle('border-slate-200', !isSelected);
+        card.classList.toggle('dark:border-slate-800', !isSelected);
+      });
+
+      const maxAvailable = topic === 'ALL' ? 60 : QUESTION_BANK.filter(q => q.topic === topic).length;
+      if (state.selectedCount > maxAvailable) {
+        selectCount(maxAvailable);
+      }
+    }
+
+    function selectMode(mode) {
+      state.selectedMode = mode;
+      const studyBtn = document.getElementById('modeStudyBtn');
+      const examBtn = document.getElementById('modeExamBtn');
+
+      if (mode === 'study') {
+        studyBtn.className = "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30 text-right transition";
+        examBtn.className = "p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-right transition";
+      } else {
+        examBtn.className = "p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/30 text-right transition";
+        studyBtn.className = "p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-400 text-right transition";
+      }
+    }
+
+    function selectCount(count) {
+      state.selectedCount = count;
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        const btnCount = parseInt(btn.dataset.count, 10);
+        const isSelected = btnCount === count;
+        if (isSelected) {
+          btn.className = "count-btn px-4 py-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-white text-sm font-bold transition font-english";
+        } else {
+          btn.className = "count-btn px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:border-blue-500 transition font-english";
+        }
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ==================== START & RENDER EXAM ====================
+    function startQuiz(customQuestionList = null) {
+      state.shuffleQuestions = document.getElementById('shuffleQuestionsToggle').checked;
+      state.shuffleOptions = document.getElementById('shuffleOptionsToggle').checked;
+
+      let pool = customQuestionList
+        ? [...customQuestionList]
+        : (state.selectedTopic === 'ALL'
+            ? [...QUESTION_BANK]
+            : QUESTION_BANK.filter(q => q.topic === state.selectedTopic));
+
+      if (!customQuestionList && state.shuffleQuestions) {
+        pool = shuffleArray(pool);
+      }
+
+      if (!customQuestionList) {
+        pool = pool.slice(0, Math.min(state.selectedCount, pool.length));
+      }
+
+      // Prepare each question (handle option shuffling safely while tracking correctIndex)
+      state.activeQuestions = pool.map(q => {
+        const indexedOptions = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.correctIndex }));
+        const finalOptions = state.shuffleOptions ? shuffleArray(indexedOptions) : indexedOptions;
+        return {
+          ...q,
+          preparedOptions: finalOptions.map(o => o.text),
+          preparedCorrectIndex: finalOptions.findIndex(o => o.isCorrect)
+        };
+      });
+
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.flaggedQuestions = {};
+      state.elapsedSeconds = 0;
+      state.isSubmitted = false;
+
+      // UI Transitions
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('headerQuizControls').classList.remove('hidden');
+      document.getElementById('headerQuizControls').classList.add('flex');
+      document.getElementById('returnHomeBtn').classList.remove('hidden');
+      document.getElementById('topProgressBarContainer').classList.remove('hidden');
+
+      // Update Reference Values Button style in Exam Mode
+      const refBtn = document.getElementById('refValuesBtn');
+      if (state.selectedMode === 'exam') {
+        refBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        refBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      startTimer();
+      renderPalette();
+      renderCurrentQuestion();
+    }
+
+    function handleRefValuesClick() {
+      if (state.selectedMode === 'exam' && !state.isSubmitted) {
+        showToast('القيم المرجعية مقفلة في وضع المحاكاة الامتحانية (Exam Mode)');
+        return;
+      }
+      toggleModal('refModal');
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function formatTime(secs) {
+      const mins = Math.floor(secs / 60).toString().padStart(2, '0');
+      const remSecs = (secs % 60).toString().padStart(2, '0');
+      return `${mins}:${remSecs}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timerDisplay').textContent = formatTime(state.elapsedSeconds);
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.activeQuestions.length;
+      const idx = state.currentIndex;
+      const q = state.activeQuestions[idx];
+      const userChoice = state.userAnswers[idx];
+      const isAnswered = userChoice !== undefined;
+
+      // Badges & Progress
+      document.getElementById('questionCounterBadge').textContent = `السؤال ${idx + 1} من ${total}`;
+      document.getElementById('questionTopicBadge').textContent = q.topicLabel;
+      document.getElementById('questionStem').textContent = `${idx + 1}. ${q.stem}`;
+
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById('answeredSummaryText').textContent = `${answeredCount} / ${total} مجاب`;
+      const progressPct = Math.round(((idx + 1) / total) * 100);
+      document.getElementById('topProgressBar').style.width = `${progressPct}%`;
+
+      // Flag button state
+      const isFlagged = !!state.flaggedQuestions[idx];
+      const flagBtn = document.getElementById('flagBtn');
+      const flagIcon = document.getElementById('flagIcon');
+      if (isFlagged) {
+        flagBtn.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300 transition";
+        flagIcon.setAttribute('fill', 'currentColor');
+      } else {
+        flagBtn.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition";
+        flagIcon.setAttribute('fill', 'none');
+      }
+
+      // Render Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      q.preparedOptions.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let btnClasses = "w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ";
+        let badgeClasses = "w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ";
+
+        if (state.selectedMode === 'study' && isAnswered) {
+          // Immediate validation styling
+          if (optIdx === q.preparedCorrectIndex) {
+            btnClasses += "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100";
+            badgeClasses += "bg-emerald-600 text-white";
+          } else if (optIdx === userChoice) {
+            btnClasses += "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100";
+            badgeClasses += "bg-rose-600 text-white";
+          } else {
+            btnClasses += "border-slate-200 dark:border-slate-800 opacity-60";
+            badgeClasses += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400";
+          }
+        } else {
+          // Exam mode or unanswered Study mode
+          if (optIdx === userChoice) {
+            btnClasses += "border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 text-slate-900 dark:text-white shadow-sm";
+            badgeClasses += "bg-blue-600 text-white";
+          } else {
+            btnClasses += "border-slate-200 dark:border-slate-800 hover:border-blue-400 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200";
+            badgeClasses += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+          }
+        }
+
+        btn.className = btnClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letters[optIdx]}</span>
+          <span class="text-sm sm:text-base font-medium leading-relaxed pt-0.5">${optText}</span>
+        `;
+        btn.onclick = () => selectAnswer(optIdx);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Immediate Study Mode Rationale
+      const rationaleBox = document.getElementById('studyRationaleBox');
+      if (state.selectedMode === 'study' && isAnswered) {
+        const isCorrect = userChoice === q.preparedCorrectIndex;
+        rationaleBox.classList.remove('hidden');
+        if (isCorrect) {
+          rationaleBox.className = "ltr-content rounded-2xl p-5 border-2 border-emerald-500/50 bg-emerald-50/70 dark:bg-emerald-950/30 space-y-2";
+          document.getElementById('rationaleStatusHeader').innerHTML = `<span class="text-emerald-700 dark:text-emerald-400">✓ Correct Answer — Clinical Rationale:</span>`;
+        } else {
+          rationaleBox.className = "ltr-content rounded-2xl p-5 border-2 border-rose-500/50 bg-rose-50/70 dark:bg-rose-950/30 space-y-2";
+          document.getElementById('rationaleStatusHeader').innerHTML = `<span class="text-rose-700 dark:text-rose-400">✕ Incorrect (Correct Option: ${letters[q.preparedCorrectIndex]}) — Clinical Rationale:</span>`;
+        }
+        document.getElementById('rationaleText').textContent = q.rationale;
+      } else {
+        rationaleBox.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').classList.toggle('hidden', idx === total - 1);
+
+      renderPalette();
+    }
+
+    function selectAnswer(optIdx) {
+      const idx = state.currentIndex;
+      if (state.selectedMode === 'study' && state.userAnswers[idx] !== undefined) {
+        // Lock answer once validated in study mode
+        return;
+      }
+      state.userAnswers[idx] = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagCurrent() {
+      const idx = state.currentIndex;
+      if (state.flaggedQuestions[idx]) {
+        delete state.flaggedQuestions[idx];
+      } else {
+        state.flaggedQuestions[idx] = true;
+      }
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('questionPaletteGrid');
+      grid.innerHTML = '';
+
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        const isCurrent = idx === state.currentIndex;
+        const userChoice = state.userAnswers[idx];
+        const isAnswered = userChoice !== undefined;
+        const isFlagged = !!state.flaggedQuestions[idx];
+
+        let classes = "relative h-9 rounded-xl font-english font-bold text-xs transition flex items-center justify-center ";
+
+        if (isCurrent) {
+          classes += "bg-blue-600 text-white ring-2 ring-blue-400 ring-offset-1 dark:ring-offset-slate-900";
+        } else if (state.selectedMode === 'study' && isAnswered) {
+          const isCorrect = userChoice === q.preparedCorrectIndex;
+          classes += isCorrect
+            ? "bg-emerald-500 text-white"
+            : "bg-rose-500 text-white";
+        } else if (isAnswered) {
+          classes += "bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700";
+        } else {
+          classes += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700";
+        }
+
+        btn.className = classes;
+
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = "absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900";
+          btn.appendChild(dot);
+        }
+
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    // ==================== SUBMIT & RESULTS ANALYTICS ====================
+    function openSubmitConfirmModal() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+
+      const msgEl = document.getElementById('submitConfirmMessage');
+      if (unanswered > 0) {
+        msgEl.textContent = `لقد أجبت على ${answered} من أصل ${total} سؤالاً. لا يزال هناك ${unanswered} سؤالاً غير مجاب. هل ترغب في تسليم الاختبار الآن؟`;
+      } else {
+        msgEl.textContent = `لقد أجبت على جميع الأسئلة (${total}/${total}). هل أنت مستعد لعرض النتيجة النهائية والتقرير التحليلي؟`;
+      }
+      toggleModal('submitConfirmModal');
+    }
+
+    function finalizeExam() {
+      document.getElementById('submitConfirmModal').classList.add('hidden');
+      clearInterval(state.timerInterval);
+      state.isSubmitted = true;
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('headerQuizControls').classList.add('hidden');
+      document.getElementById('headerQuizControls').classList.remove('flex');
+      document.getElementById('topProgressBarContainer').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+
+      computeAndRenderResults();
+    }
+
+    function computeAndRenderResults() {
+      const total = state.activeQuestions.length;
+      let correctCount = 0;
+
+      const topicStats = {
+        MEDS: { label: 'الأدوية عالية الخطورة والحسابات', total: 0, correct: 0 },
+        ICP: { label: 'مراقبة الضغط داخل الجمجمة (ICP)', total: 0, correct: 0 },
+        ABG: { label: 'غازات الدم الشريانية (ABG)', total: 0, correct: 0 }
+      };
+
+      state.activeQuestions.forEach((q, idx) => {
+        const isCorrect = state.userAnswers[idx] === q.preparedCorrectIndex;
+        if (isCorrect) correctCount++;
+
+        if (topicStats[q.topic]) {
+          topicStats[q.topic].total++;
+          if (isCorrect) topicStats[q.topic].correct++;
+        }
+      });
+
+      const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('finalScoreText').textContent = `${correctCount}/${total}`;
+      document.getElementById('finalPercentText').textContent = `${percentage}%`;
+      document.getElementById('finalTimeText').textContent = formatTime(state.elapsedSeconds);
+
+      // Performance Badge
+      const badgeEl = document.getElementById('performanceBadge');
+      const subEl = document.getElementById('performanceSubtitle');
+      if (percentage >= 85) {
+        badgeEl.textContent = '🌟 امتياز سريري (Outstanding Mastery)';
+        badgeEl.className = "inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300";
+        subEl.textContent = 'أداء استثنائي! إتقان عالٍ لمهارات العناية الحرجة وحسابات الجرعات.';
+      } else if (percentage >= 70) {
+        badgeEl.textContent = '✅ مستوى جيد جداً (Proficient)';
+        badgeEl.className = "inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300";
+        subEl.textContent = 'أداء قوي! راجع الأسئلة الخاطئة أدناه لتعزيز نقاط القوة لديك.';
+      } else {
+        badgeEl.textContent = '📚 بحاجة لمراجعة إضافية (Needs Review)';
+        badgeEl.className = "inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300";
+        subEl.textContent = 'فرصة ممتازة للتعلم! استخدم ميزة إعادة اختبار الأسئلة الخاطئة لإتقان جميع المفاهيم.';
+      }
+
+      // Topic Breakdown Cards
+      const breakdownContainer = document.getElementById('topicBreakdownContainer');
+      breakdownContainer.innerHTML = '';
+      Object.keys(topicStats).forEach(key => {
+        const item = topicStats[key];
+        if (item.total === 0) return;
+        const pct = Math.round((item.correct / item.total) * 100);
+        const card = document.createElement('div');
+        card.className = "p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5";
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+            <span class="text-slate-800 dark:text-slate-200">${item.label}</span>
+            <span class="font-english text-blue-600 dark:text-blue-400">${item.correct}/${item.total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full rounded-full ${pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-blue-500' : 'bg-rose-500'}" style="width: ${pct}%"></div>
+          </div>
+        `;
+        breakdownContainer.appendChild(card);
+      });
+
+      // Enable/Disable Retake Missed button
+      const missedCount = total - correctCount;
+      const retakeBtn = document.getElementById('retakeMissedBtn');
+      retakeBtn.classList.toggle('hidden', missedCount === 0);
+
+      filterReview('all');
+    }
+
+    function filterReview(filterType) {
+      document.querySelectorAll('.review-tab').forEach(tab => {
+        const isActive = tab.dataset.filter === filterType;
+        tab.className = isActive
+          ? "review-tab px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold transition"
+          : "review-tab px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold transition";
+      });
+
+      const container = document.getElementById('reviewListContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let renderedCount = 0;
+
+      state.activeQuestions.forEach((q, idx) => {
+        const userChoice = state.userAnswers[idx];
+        const isCorrect = userChoice === q.preparedCorrectIndex;
+        const isFlagged = !!state.flaggedQuestions[idx];
+
+        if (filterType === 'incorrect' && isCorrect) return;
+        if (filterType === 'flagged' && !isFlagged) return;
+
+        renderedCount++;
+
+        const card = document.createElement('div');
+        card.className = `p-5 rounded-2xl border-2 space-y-3 ltr-content ${
+          isCorrect
+            ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/30 dark:bg-emerald-950/10'
+            : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/30 dark:bg-rose-950/10'
+        }`;
+
+        const userAnswerText = userChoice !== undefined
+          ? `${letters[userChoice]}. ${q.preparedOptions[userChoice]}`
+          : 'Unanswered';
+        const correctAnswerText = `${letters[q.preparedCorrectIndex]}. ${q.preparedOptions[q.preparedCorrectIndex]}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+                isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+              }">
+                Q${idx + 1} • ${isCorrect ? 'Correct' : 'Incorrect'}
+              </span>
+              <span class="text-xs font-bold text-slate-500">${q.topicLabel}</span>
+            </div>
+            ${isFlagged ? '<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">★ Flagged</span>' : ''}
+          </div>
+          <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">${q.stem}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200' : 'bg-rose-100/70 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200'}">
+              <strong>Your Answer:</strong> ${userAnswerText}
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200">
+              <strong>Correct Answer:</strong> ${correctAnswerText}
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong class="text-blue-700 dark:text-blue-400">Clinical Rationale:</strong> ${q.rationale}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (renderedCount === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-500 font-bold">لا توجد أسئلة مطابقة لهذا التصنيف.</div>`;
+      }
+    }
+
+    function retakeMissedQuestions() {
+      const missedOriginalQuestions = state.activeQuestions.filter((q, idx) => {
+        return state.userAnswers[idx] !== q.preparedCorrectIndex;
+      });
+      if (missedOriginalQuestions.length === 0) return;
+      startQuiz(missedOriginalQuestions);
+    }
+
+    function confirmReturnHome() {
+      if (state.isSubmitted) {
+        resetToHome();
+      } else {
+        toggleModal('homeConfirmModal');
+      }
+    }
+
+    function resetToHome() {
+      clearInterval(state.timerInterval);
+      document.getElementById('homeConfirmModal').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('headerQuizControls').classList.add('hidden');
+      document.getElementById('headerQuizControls').classList.remove('flex');
+      document.getElementById('returnHomeBtn').classList.add('hidden');
+      document.getElementById('topProgressBarContainer').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+
+    // ==================== BUILT-IN CALCULATOR LOGIC ====================
+    function switchCalcTab(tab) {
+      ['drip', 'formula', 'basic'].forEach(t => {
+        document.getElementById(`calcPanel${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        btn.className = t === tab
+          ? "py-2 rounded-xl bg-white dark:bg-slate-900 text-blue-600 shadow-sm"
+          : "py-2 rounded-xl text-slate-600 dark:text-slate-300";
+      });
+    }
+
+    function calculateDrip() {
+      const dose = parseFloat(document.getElementById('dripDose').value);
+      const weight = parseFloat(document.getElementById('dripWeight').value);
+      const drugMg = parseFloat(document.getElementById('dripDrugMg').value);
+      const volMl = parseFloat(document.getElementById('dripVolMl').value);
+
+      if (!dose || !weight || !drugMg || !volMl) {
+        document.getElementById('dripResultBox').textContent = "Please enter all 4 positive values.";
+        return;
+      }
+      const concMcgPerMl = (drugMg * 1000) / volMl;
+      const rateMlHr = (dose * weight * 60) / concMcgPerMl;
+      document.getElementById('dripResultBox').textContent = `Result: ${rateMlHr.toFixed(2)} mL/hr (Conc: ${concMcgPerMl.toFixed(1)} mcg/mL)`;
+    }
+
+    function calculateFormula() {
+      const d = parseFloat(document.getElementById('formD').value);
+      const h = parseFloat(document.getElementById('formH').value);
+      const q = parseFloat(document.getElementById('formQ').value);
+
+      if (isNaN(d) || !h || isNaN(q)) {
+        document.getElementById('formulaResultBox').textContent = "Please enter valid numbers.";
+        return;
+      }
+      const res = (d / h) * q;
+      document.getElementById('formulaResultBox').textContent = `Result: ${res.toFixed(2)} units/mL`;
+    }
+
+    function appendCalc(val) {
+      document.getElementById('basicCalcInput').value += val;
+    }
+
+    function clearBasicCalc() {
+      document.getElementById('basicCalcInput').value = '';
+    }
+
+    function evalBasicCalc() {
+      const input = document.getElementById('basicCalcInput');
+      try {
+        // Safe arithmetic evaluation allowing only digits and math operators
+        if (/^[0-9+\-*/().\s]+$/.test(input.value)) {
+          const result = Function(`"use strict"; return (${input.value})`)();
+          input.value = Number.isFinite(result) ? Number(result.toFixed(4)) : 'Error';
+        } else {
+          input.value = 'Error';
+        }
+      } catch (e) {
+        input.value = 'Error';
+      }
+    }
+
+    // ==================== KEYBOARD SHORTCUTS ====================
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('quizScreen').classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      const key = e.key.toUpperCase();
+      if (key === 'A' || key === '1') selectAnswer(0);
+      else if (key === 'B' || key === '2') selectAnswer(1);
+      else if (key === 'C' || key === '3') selectAnswer(2);
+      else if (key === 'D' || key === '4') selectAnswer(3);
+      else if (e.key === 'ArrowRight') prevQuestion(); // RTL: Right arrow goes to previous question
+      else if (e.key === 'ArrowLeft') nextQuestion();  // RTL: Left arrow goes to next question
+    });
+  </script>
+</body>
+</html>
